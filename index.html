@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicació i ponències mèdiques d'alt impacte amb el suport d'IAG · Dossier IFMiL – CoMB</title>
+  <meta name="description" content="Proposta formativa semipresencial de 15 hores per a professionals sanitaris de l'IFMiL i el Col·legi de Metges de Barcelona (CoMB).">
+
+  <!-- Google Fonts: Newsreader (serif editorial) + Inter (sans-serif llegible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #F9F8F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F2EE;
+      --border-subtle: #E5E4DF;
+      --border-strong: #D2D0C8;
+      --text-primary: #1F2421;
+      --text-secondary: #525B56;
+      --text-muted: #6E7772;
+      --accent: #0F4C5C;
+      --accent-hover: #0B3A46;
+      --accent-soft: #E6F0F2;
+      --accent-soft-border: #C9DFE4;
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --max-width: 1080px;
+      --transition-smooth: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       A. Barra de navegació mínima (sticky)
+       ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(249, 248, 246, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 450;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+    }
+
+    .nav-toggle:hover {
+      background-color: var(--surface-soft);
+    }
+
+    /* =========================================
+       B. Secció Hero (Portada)
+       ========================================= */
+    .hero {
+      padding: 76px 0 72px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 19ch;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      box-shadow: 0 16px 36px -18px rgba(31, 36, 33, 0.16);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .key-facts-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.03);
+    }
+
+    .key-fact {
+      padding: 24px 26px;
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .key-fact:last-child {
+      border-right: none;
+    }
+
+    .key-fact-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .key-fact-value {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       Seccions generals
+       ========================================= */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       C. Secció "L'enfocament" i capçaleres amb imatge
+       ========================================= */
+    .section-intro-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .section-intro-grid .section-header {
+      margin-bottom: 0;
+    }
+
+    .section-intro-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      box-shadow: 0 16px 36px -18px rgba(31, 36, 33, 0.14);
+    }
+
+    .section-intro-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .approach-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .approach-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .approach-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .approach-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .approach-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+    }
+
+    .approach-card h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .approach-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       D. Comparador interactiu "Abans i Després"
+       ========================================= */
+    .comparator-section {
+      background-color: var(--bg-main);
+    }
+
+    .comparator-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .comparator-topic {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .comparator-topic strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .comparator-presets {
+      display: inline-flex;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .preset-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .preset-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .preset-btn.is-active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .comparator-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 12px 32px -12px rgba(31, 36, 33, 0.08);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      --split: 50%;
+    }
+
+    .comparator-stage {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+    }
+
+    .slide-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-layer--before {
+      background-color: #FFFFFF;
+      z-index: 1;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+
+    .slide-layer--after {
+      background-color: #FBFBF9;
+      z-index: 2;
+      clip-path: inset(0 0 0 var(--split));
+    }
+
+    .slide-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .slide-layer--before .slide-badge-row {
+      background-color: #F3F3F3;
+      color: #5C5C5C;
+      justify-content: flex-start;
+    }
+
+    .slide-layer--after .slide-badge-row {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      justify-content: flex-end;
+    }
+
+    /* Estil deliberadament antic i saturat per a "Abans" */
+    .before-content {
+      padding: 20px 26px 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222222;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .before-slide-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 4px;
+    }
+
+    .before-dense-paragraph {
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: #333333;
+      text-align: justify;
+    }
+
+    .before-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.7rem;
+      line-height: 1.25;
+    }
+
+    .before-table th,
+    .before-table td {
+      border: 1px solid #999999;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    .before-table th {
+      background-color: #E2E6EA;
+      font-weight: 700;
+    }
+
+    .before-footnote {
+      font-size: 0.67rem;
+      color: #666666;
+      margin-top: auto;
+    }
+
+    /* Estil net, editorial i jeràrquic per a "Després" */
+    .after-content {
+      padding: 24px 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .after-header h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .after-header p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .after-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .after-kpi {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .after-kpi-val {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .after-kpi-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .after-chart-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+    }
+
+    .after-chart-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .after-chart-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    .after-takeaway {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--text-primary);
+    }
+
+    .after-takeaway strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Divisor i control lliscant */
+    .comparator-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      background-color: var(--accent);
+      z-index: 10;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .comparator-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--split);
+      transform: translate(-50%, -50%);
+      z-index: 11;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 76, 92, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      touch-action: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .comparator-handle:hover,
+    .comparator-handle:focus-visible {
+      background-color: var(--accent-hover);
+      transform: translate(-50%, -50%) scale(1.06);
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    .comparator-note {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* =========================================
+       E. Programa del curs (Acordió interactiu)
+       ========================================= */
+    .program-infographic {
+      margin-bottom: 32px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      box-shadow: 0 14px 32px -18px rgba(31, 36, 33, 0.12);
+    }
+
+    .program-infographic img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease;
+    }
+
+    .accordion-item.is-open {
+      border-color: var(--accent-soft-border);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .accordion-trigger-main {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .session-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .session-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .session-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .session-hours {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .accordion-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: transform var(--transition-smooth), background-color 0.2s ease;
+    }
+
+    .accordion-item.is-open .accordion-icon {
+      transform: rotate(180deg);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--transition-smooth);
+    }
+
+    .accordion-item.is-open .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-panel-inner {
+      overflow: hidden;
+    }
+
+    .accordion-body {
+      padding: 0 26px 24px 26px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .accordion-body ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px 24px;
+      margin-top: 10px;
+    }
+
+    .accordion-body li {
+      position: relative;
+      padding-left: 16px;
+      line-height: 1.55;
+    }
+
+    .accordion-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .online-module-card {
+      margin-top: 28px;
+      background-color: var(--surface);
+      border: 1px solid var(--accent-soft-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .online-module-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .online-module-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .online-module-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .online-block {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .online-block strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .online-block p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       F. Equip docent (3 targetes en paral·lel)
+       ========================================= */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .faculty-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .faculty-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .faculty-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .faculty-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .faculty-name {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .faculty-role {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .faculty-bio {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    #equip .section-header {
+      margin-bottom: 24px;
+    }
+
+    .faculty-seal {
+      margin-bottom: 32px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faculty-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .faculty-seal-text {
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       G. Peu de pàgina / Contacte institucional
+       ========================================= */
+    .contact-section {
+      padding: 80px 0 88px;
+    }
+
+    .contact-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 48px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .contact-copy {
+      max-width: 520px;
+    }
+
+    .contact-copy .section-kicker {
+      margin-bottom: 8px;
+    }
+
+    .contact-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .contact-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 280px;
+    }
+
+    .contact-links-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      color: var(--accent);
+    }
+
+    .contact-phone-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-whatsapp:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .contact-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background-color: var(--surface);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* =========================================
+       Responsive
+       ========================================= */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .section-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 36px;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .online-module-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .faculty-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-brand {
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-main);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 16px 24px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 52px 0 48px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .faculty-seal {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+
+      .key-facts-card {
+        grid-template-columns: 1fr;
+      }
+
+      .key-fact {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 18px 20px;
+      }
+
+      .key-fact:last-child {
+        border-bottom: none;
+      }
+
+      .comparator-stage {
+        min-height: 610px;
+      }
+
+      .before-content {
+        padding: 14px 16px;
+        gap: 8px;
+      }
+
+      .before-dense-paragraph {
+        font-size: 0.7rem;
+      }
+
+      .before-table {
+        font-size: 0.64rem;
+      }
+
+      .after-content {
+        padding: 16px 18px;
+        gap: 12px;
+      }
+
+      .after-kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .after-kpi {
+        padding: 10px 12px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .after-kpi-val {
+        font-size: 1.35rem;
+        margin-bottom: 0;
+      }
+
+      .online-module-breakdown {
+        grid-template-columns: 1fr;
+      }
+
+      .faculty-card {
+        flex-direction: column;
+        padding: 24px;
+      }
+
+      .contact-box {
+        padding: 32px 24px;
+      }
+
+      .accordion-trigger {
+        padding: 18px 20px;
+      }
+
+      .accordion-body {
+        padding: 16px 20px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .comparator-stage {
+        min-height: 700px;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .lang-switcher,
+      .comparator-presets,
+      .comparator-handle {
+        display: none;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .accordion-panel {
+        grid-template-rows: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A. Barra de navegació mínima (sticky) -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#inici" class="nav-brand" data-i18n="nav.brand">Proposta formativa · Habilitats transversals</a>
+
+      <div class="nav-right">
+        <nav id="nav-menu" class="nav-links" aria-label="Navegació principal">
+          <a href="#metodologia" class="nav-link" data-i18n="nav.metodologia">Metodologia</a>
+          <a href="#programa" class="nav-link" data-i18n="nav.programa">Programa</a>
+          <a href="#equip" class="nav-link" data-i18n="nav.equip">Equip docent</a>
+          <a href="#contacte" class="nav-cta" data-i18n="nav.contactar">Contactar</a>
+        </nav>
+
+        <div class="lang-switcher" role="group" aria-label="Selecció d'idioma">
+          <button type="button" class="lang-btn is-active" data-lang="ca" aria-pressed="true" title="Versió en català">CAT</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" title="Versión en castellano">ES</button>
+        </div>
+
+        <button class="nav-toggle" type="button" aria-label="Obrir menú" aria-expanded="false" aria-controls="nav-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. Secció Hero (Portada) -->
+    <section id="inici" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-eyebrow" data-i18n="hero.eyebrow">Formació per a professionals sanitaris · Format semipresencial</span>
+
+            <h1 class="hero-title" data-i18n="hero.title">Comunicació i ponències mèdiques d'alt impacte amb el suport d'IAG</h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Eines pràctiques per transformar documentació densa en materials visuals clars i sessions realment interactives. Vosaltres poseu el rigor científic; nosaltres, el mètode i la tecnologia.
+            </p>
+          </div>
+
+          <figure class="hero-media">
+            <img src="hero-ponencia.jpg" alt="Sessió formativa per a professionals sanitaris amb presentació visual clara i participació de l'auditori">
+          </figure>
+        </div>
+
+        <div class="key-facts-card" role="region" aria-label="Dades clau del curs">
+          <div class="key-fact">
+            <span class="key-fact-label" data-i18n="fact.durada.label">Durada</span>
+            <span class="key-fact-value" data-i18n="fact.durada.val">15 hores (10 h presencials + 5 h online)</span>
+          </div>
+          <div class="key-fact">
+            <span class="key-fact-label" data-i18n="fact.format.label">Format presencial</span>
+            <span class="key-fact-value" data-i18n="fact.format.val">5 sessions de 2 hores</span>
+          </div>
+          <div class="key-fact">
+            <span class="key-fact-label" data-i18n="fact.grup.label">Grup</span>
+            <span class="key-fact-value" data-i18n="fact.grup.val">Màx. 15 participants (taller pràctic)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Secció "L'enfocament" (3 columnes) -->
+    <section id="metodologia" class="section">
+      <div class="container">
+        <div class="section-intro-grid">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="approach.kicker">L'enfocament</p>
+            <h2 class="section-title" data-i18n="approach.title">Rigor assistencial, aplicació immediata i participació real</h2>
+            <p class="section-lead" data-i18n="approach.lead">
+              Un itinerari pensat perquè el temps de preparació d'una sessió clínica, un congrés o una xerrada divulgativa es tradueixi en més claredat per a l'auditori.
+            </p>
+          </div>
+
+          <figure class="section-intro-media">
+            <img src="enfocament-taller.jpg" alt="Grup reduït de professionals sanitaris treballant amb ordinadors i gràfiques en una sessió pràctica">
+          </figure>
+        </div>
+
+        <div class="approach-grid">
+          <article class="approach-card">
+            <div class="approach-card-top">
+              <span class="approach-num">01</span>
+              <span class="approach-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="approach.1.title">Sense intrusisme clínic</h3>
+            <p data-i18n="approach.1.desc">
+              Respecte absolut pel criteri mèdic. La IAG actua com a copilot comunicatiu i sota pautes estrictes de privacitat i anonimització.
+            </p>
+          </article>
+
+          <article class="approach-card">
+            <div class="approach-card-top">
+              <span class="approach-num">02</span>
+              <span class="approach-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="approach.2.title">Porta el teu propi cas</h3>
+            <p data-i18n="approach.2.desc">
+              Cada assistent treballa des del dia 1 sobre una sessió clínica, ponència o comunicació real que hagi de preparar.
+            </p>
+          </article>
+
+          <article class="approach-card">
+            <div class="approach-card-top">
+              <span class="approach-num">03</span>
+              <span class="approach-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"></path>
+                  <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="approach.3.title">De monòleg a diàleg</h3>
+            <p data-i18n="approach.3.desc">
+              Més enllà de les diapositives, el curs integra eines d'interacció en directe per mantenir l'atenció de l'auditori.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Component interactiu: Comparador "Abans i Després" -->
+    <section id="comparador" class="section comparator-section" aria-labelledby="comparador-titol">
+      <div class="container">
+        <div class="section-intro-grid">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="comp.kicker">Aplicació pràctica</p>
+            <h2 id="comparador-titol" class="section-title" data-i18n="comp.title">De documentació densa a comunicació visual clara</h2>
+            <p class="section-lead" data-i18n="comp.lead">
+              Exemple simulat de síntesi divulgativa sobre un protocol de prevenció, sense dades reals de pacients.
+            </p>
+          </div>
+
+          <figure class="section-intro-media">
+            <img src="documentacio-visual.jpg" alt="Taula de treball amb documentació extensa impresa i un portàtil amb gràfics visuals clars">
+          </figure>
+        </div>
+
+        <div class="comparator-controls-bar">
+          <span class="comparator-topic" data-i18n-html="comp.topic">
+            Cas d'exemple: <strong>Prevenció del risc cardiovascular en atenció primària</strong>
+          </span>
+          <div class="comparator-presets" role="group" aria-label="Vistes ràpides del comparador">
+            <button type="button" class="preset-btn" data-preset="85" data-i18n="comp.preset.before">Veure Abans</button>
+            <button type="button" class="preset-btn is-active" data-preset="50">50 / 50</button>
+            <button type="button" class="preset-btn" data-preset="15" data-i18n="comp.preset.after">Veure Després</button>
+          </div>
+        </div>
+
+        <div class="comparator-wrapper" id="comparator">
+          <div class="comparator-stage">
+            <!-- Costat esquerre: Abans -->
+            <div class="slide-layer slide-layer--before" aria-label="Abans: diapositiva saturada">
+              <div class="slide-badge-row">
+                <span data-i18n="comp.before.badge">Abans — Diapositiva saturada</span>
+              </div>
+              <div class="before-content">
+                <div class="before-slide-title" data-i18n="comp.before.title">
+                  Actualització de guies europees i protocols d'actuació en la prevenció primària i secundària del risc cardiovascular en consultes d'atenció primària
+                </div>
+                <p class="before-dense-paragraph" data-i18n="comp.before.p">
+                  La malaltia cardiovascular continua essent la principal causa de morbimortalitat en població adulta i requereix una estratificació sistemàtica del risc global mitjançant escales validades com SCORE2 i SCORE2-OP a partir dels quaranta anys en individus sense antecedents previs d'esdeveniment isquèmic. D'acord amb les recomanacions consensuades per a l'abordatge multifactorial en equips d'atenció primària, el control simultani de la pressió arterial sistòlica per sota de 130 mmHg quan sigui ben tolerat, la reducció sostinguda del colesterol LDL en funció del nivell de risc assignat, el cessament complet de l'hàbit tabàquic amb seguiment estructurat, l'optimització del control glucèmic i la prescripció individualitzada d'activitat física aeròbica moderada d'almenys cent cinquanta minuts setmanals juntament amb una adherència terapèutica superior al vuitanta per cent permeten reduir de manera significativa la incidència d'esdeveniments majors a deu anys, tot i que a la pràctica assistencial sovint es detecta infrautilització d'estratègies combinades, manca de reavaluació periòdica als sis mesos i variabilitat en el registre clínic compartit entre medicina i infermeria familiar i comunitària.
+                </p>
+                <table class="before-table" aria-label="Taula atapeïda de xifres">
+                  <thead>
+                    <tr>
+                      <th data-i18n="comp.before.th1">Categoria de risc</th>
+                      <th data-i18n="comp.before.th2">Objectiu cLDL</th>
+                      <th data-i18n="comp.before.th3">Objectiu PA sistòlica</th>
+                      <th data-i18n="comp.before.th4">Cribatge / Reavaluació</th>
+                      <th data-i18n="comp.before.th5">Adherència registrada</th>
+                      <th data-i18n="comp.before.th6">Reducció relativa estimada</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-i18n="comp.before.r1c1">Risc baix-moderat (&lt;5%)</td>
+                      <td data-i18n="comp.before.r1c2">&lt;100 mg/dL (orientatiu)</td>
+                      <td>120–130 mmHg</td>
+                      <td data-i18n="comp.before.r1c4">Cada 2–5 anys segons edat</td>
+                      <td data-i18n="comp.before.r1c5">61,4% als 12 mesos</td>
+                      <td data-i18n="comp.before.r1c6">14%–18% esdeveniments</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="comp.before.r2c1">Risc alt (5%–10%)</td>
+                      <td data-i18n="comp.before.r2c2">&lt;70 mg/dL i reducció ≥50%</td>
+                      <td>120–129 mmHg</td>
+                      <td data-i18n="comp.before.r2c4">Cada 6 mesos (analítica + PA)</td>
+                      <td data-i18n="comp.before.r2c5">54,8% als 12 mesos</td>
+                      <td data-i18n="comp.before.r2c6">22%–27% esdeveniments</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="comp.before.r3c1">Risc molt alt (≥10%)</td>
+                      <td data-i18n="comp.before.r3c2">&lt;55 mg/dL i reducció ≥50%</td>
+                      <td data-i18n="comp.before.r3c3">120–129 mmHg (individualitzat)</td>
+                      <td data-i18n="comp.before.r3c4">Cada 3–6 mesos seguiment actiu</td>
+                      <td data-i18n="comp.before.r3c5">48,2% sense reforç</td>
+                      <td data-i18n="comp.before.r3c6">31%–38% esdeveniments</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="before-footnote" data-i18n="comp.before.footnote">
+                  Nota: Dades il·lustratives de síntesi docent basades en objectius generals de prevenció cardiovascular. Font: resum divulgatiu intern sense dades de pacients.
+                </div>
+              </div>
+            </div>
+
+            <!-- Costat dret: Després -->
+            <div class="slide-layer slide-layer--after" aria-label="Després: disseny assistit amb IA">
+              <div class="slide-badge-row">
+                <span data-i18n="comp.after.badge">Després — Disseny assistit amb IA</span>
+              </div>
+              <div class="after-content">
+                <div class="after-header">
+                  <h3 data-i18n="comp.after.title">Prevenció cardiovascular a l'atenció primària</h3>
+                  <p data-i18n="comp.after.sub">Tres palanques clau per reduir esdeveniments a 10 anys amb seguiment coordinat</p>
+                </div>
+
+                <div class="after-kpi-grid">
+                  <div class="after-kpi">
+                    <div class="after-kpi-val">150 min</div>
+                    <div class="after-kpi-label" data-i18n="comp.after.kpi1">Activitat física setmanal moderada com a base preventiva</div>
+                  </div>
+                  <div class="after-kpi">
+                    <div class="after-kpi-val">&lt; 55 mg/dL</div>
+                    <div class="after-kpi-label" data-i18n="comp.after.kpi2">Objectiu de cLDL en perfils de risc molt alt</div>
+                  </div>
+                  <div class="after-kpi">
+                    <div class="after-kpi-val">-35%</div>
+                    <div class="after-kpi-label" data-i18n="comp.after.kpi3">Reducció estimada d'esdeveniments amb control combinat</div>
+                  </div>
+                </div>
+
+                <div class="after-chart-card">
+                  <div class="after-chart-title" data-i18n="comp.after.chartTitle">Impacte estimat segons nivell d'adherència i seguiment (dades il·lustratives)</div>
+                  <svg class="after-chart-svg" viewBox="0 0 640 124" role="img" aria-label="Gràfica de barres comparant l'adherència i la reducció de risc">
+                    <!-- Eixos i guies -->
+                    <line x1="185" y1="10" x2="185" y2="106" stroke="#E5E4DF" stroke-width="1"/>
+                    <line x1="330" y1="10" x2="330" y2="106" stroke="#F0EFEA" stroke-width="1"/>
+                    <line x1="475" y1="10" x2="475" y2="106" stroke="#F0EFEA" stroke-width="1"/>
+                    <line x1="620" y1="10" x2="620" y2="106" stroke="#F0EFEA" stroke-width="1"/>
+
+                    <!-- Fila 1 -->
+                    <text x="0" y="30" fill="#525B56" font-size="14" font-family="Inter, sans-serif" data-i18n="comp.after.chart1">Seguiment estàndard</text>
+                    <rect x="185" y="15" width="190" height="20" rx="4" fill="#C9DFE4"/>
+                    <text x="386" y="30" fill="#1F2421" font-size="14" font-weight="600" font-family="Inter, sans-serif" data-i18n="comp.after.chart1v">48% adherència</text>
+
+                    <!-- Fila 2 -->
+                    <text x="0" y="64" fill="#525B56" font-size="14" font-family="Inter, sans-serif" data-i18n="comp.after.chart2">Revisió als 6 mesos</text>
+                    <rect x="185" y="49" width="262" height="20" rx="4" fill="#5D8F9B"/>
+                    <text x="458" y="64" fill="#1F2421" font-size="14" font-weight="600" font-family="Inter, sans-serif" data-i18n="comp.after.chart2v">66% adherència</text>
+
+                    <!-- Fila 3 -->
+                    <text x="0" y="98" fill="#1F2421" font-size="14" font-weight="600" font-family="Inter, sans-serif" data-i18n="comp.after.chart3">Equip coordinat + pauta</text>
+                    <rect x="185" y="83" width="334" height="20" rx="4" fill="#0F4C5C"/>
+                    <text x="530" y="98" fill="#0F4C5C" font-size="14" font-weight="600" font-family="Inter, sans-serif" data-i18n="comp.after.chart3v">84% adherència</text>
+                  </svg>
+                </div>
+
+                <div class="after-takeaway">
+                  <span data-i18n-html="comp.after.takeaway"><strong>Missatge clau per a l'auditori:</strong> Estratificar el risc a temps i pactar objectius compartits multiplica l'adherència terapèutica.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra vertical i control lliscant -->
+            <div class="comparator-divider" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="comparator-handle"
+              id="comparator-handle"
+              role="slider"
+              aria-label="Control lliscant per comparar abans i després"
+              aria-valuemin="5"
+              aria-valuemax="95"
+              aria-valuenow="50"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="8 7 3 12 8 17"></polyline>
+                <polyline points="16 7 21 12 16 17"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="comparator-note" data-i18n="comp.note">
+          Arrossega la barra per veure com simplifiquem un contingut dens en minuts sense perdre rigor.
+        </p>
+      </div>
+    </section>
+
+    <!-- E. Secció "Programa del curs" (Acordió desplegable interactiu) -->
+    <section id="programa" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="prog.kicker">Programa del curs</p>
+          <h2 class="section-title" data-i18n="prog.title">Cinc tallers presencials i acompanyament al campus virtual</h2>
+          <p class="section-lead" data-i18n="prog.lead">
+            Estructura progressiva dissenyada per avançar des dels criteris d'ús segur fins a la posada en escena de la ponència pròpia.
+          </p>
+        </div>
+
+        <figure class="program-infographic">
+          <img src="infografia-programa.jpg" alt="Infografia de l'estructura del curs de 15 hores: cinc tallers presencials de 2 hores i campus virtual de 5 hores">
+        </figure>
+
+        <div class="accordion-list" id="program-accordion">
+          <!-- Sessió 1 -->
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-1" id="trigger-1">
+              <span class="accordion-trigger-main">
+                <span class="session-tag" data-i18n="prog.s1.tag">Sessió 1</span>
+                <span class="session-title" data-i18n="prog.s1.title">Comunicar millor amb suport de la IA</span>
+              </span>
+              <span class="session-meta">
+                <span class="session-hours" data-i18n="prog.hours">2 h presencials</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <div class="accordion-panel" id="panel-1" role="region" aria-labelledby="trigger-1">
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <span data-i18n="prog.s1.desc">Fonaments pràctics per utilitzar eines d'IA generativa amb criteri professional, control del risc i zero exposició de dades sensibles.</span>
+                  <ul>
+                    <li data-i18n="prog.s1.b1">Límits reals, al·lucinacions i verificació de fonts mèdiques.</li>
+                    <li data-i18n="prog.s1.b2">Privacitat, protecció de dades i protocols d'anonimització prèvia.</li>
+                    <li data-i18n-html="prog.s1.b3">Fórmules de <em>prompting</em> estructurat per a professionals sanitaris.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sessió 2 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-2" id="trigger-2">
+              <span class="accordion-trigger-main">
+                <span class="session-tag" data-i18n="prog.s2.tag">Sessió 2</span>
+                <span class="session-title" data-i18n="prog.s2.title">Del text dens al guió narratiu</span>
+              </span>
+              <span class="session-meta">
+                <span class="session-hours" data-i18n="prog.hours">2 h presencials</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <div class="accordion-panel" id="panel-2" role="region" aria-labelledby="trigger-2">
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <span data-i18n="prog.s2.desc">Com convertir guies clíniques, articles científics o protocols extensos en un relat clar, ordenat i adaptat al temps disponible.</span>
+                  <ul>
+                    <li data-i18n="prog.s2.b1">Síntesi selectiva d'articles, revisions i protocols extensos.</li>
+                    <li data-i18n="prog.s2.b2">Adaptació de registre segons el públic: congrés, sessió interna o pacients.</li>
+                    <li data-i18n="prog.s2.b3">Arquitectura narrativa de la ponència: obertura, fil conductor i tancament.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sessió 3 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-3" id="trigger-3">
+              <span class="accordion-trigger-main">
+                <span class="session-tag" data-i18n="prog.s3.tag">Sessió 3</span>
+                <span class="session-title" data-i18n="prog.s3.title">Materials visuals i diapositives</span>
+              </span>
+              <span class="session-meta">
+                <span class="session-hours" data-i18n="prog.hours">2 h presencials</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <div class="accordion-panel" id="panel-3" role="region" aria-labelledby="trigger-3">
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <span data-i18n="prog.s3.desc">Criteris editorials per eliminar la sobrecàrrega cognitiva a pantalla i generar suports visuals nets en una fracció del temps habitual.</span>
+                  <ul>
+                    <li data-i18n="prog.s3.b1">Principis de disseny net, jerarquia tipogràfica i lectura de dades.</li>
+                    <li data-i18n="prog.s3.b2">Generació assistida de presentacions i simplificació de taules complexes.</li>
+                    <li data-i18n-html="prog.s3.b3">Creació d'esquemes visuals, diagrames conceptuals i <em>handouts</em> de resum.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sessió 4 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-4" id="trigger-4">
+              <span class="accordion-trigger-main">
+                <span class="session-tag" data-i18n="prog.s4.tag">Sessió 4</span>
+                <span class="session-title" data-i18n="prog.s4.title">Ponències dinàmiques i interactives</span>
+              </span>
+              <span class="session-meta">
+                <span class="session-hours" data-i18n="prog.hours">2 h presencials</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <div class="accordion-panel" id="panel-4" role="region" aria-labelledby="trigger-4">
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <span data-i18n="prog.s4.desc">Disseny de moments de participació activa amb l'audiència per comprovar la comprensió i fomentar el debat clínic o docent.</span>
+                  <ul>
+                    <li data-i18n="prog.s4.b1">Ús aplicat d'eines en temps real: Mentimeter, Slido, Wooclap i Genially.</li>
+                    <li data-i18n="prog.s4.b2">Creació amb IA de preguntes diagnòstiques, casos breus i votacions en directe.</li>
+                    <li data-i18n="prog.s4.b3">Integració fluida de la participació sense trencar el ritme de la sessió.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sessió 5 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-5" id="trigger-5">
+              <span class="accordion-trigger-main">
+                <span class="session-tag" data-i18n="prog.s5.tag">Sessió 5</span>
+                <span class="session-title" data-i18n="prog.s5.title">Posada en escena i laboratori final</span>
+              </span>
+              <span class="session-meta">
+                <span class="session-hours" data-i18n="prog.hours">2 h presencials</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <div class="accordion-panel" id="panel-5" role="region" aria-labelledby="trigger-5">
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <span data-i18n="prog.s5.desc">Sessió pràctica de validació amb el cas real que cada participant ha desenvolupat al llarg del taller.</span>
+                  <ul>
+                    <li data-i18n="prog.s5.b1">Assaig assistit i ajust de temps per a intervencions breus o extenses.</li>
+                    <li data-i18n="prog.s5.b2">Simulació de preguntes exigents del públic i preparació de respostes.</li>
+                    <li data-i18n="prog.s5.b3">Micro-presentacions davant del grup amb retorn comunicatiu constructiu.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Targeta destacada Part online -->
+        <aside class="online-module-card" aria-label="Part online al campus virtual">
+          <div>
+            <p class="online-module-kicker" data-i18n="prog.online.kicker">Extensió asíncrona · 5 hores</p>
+            <h3 class="online-module-title" data-i18n="prog.online.title">Part online al campus virtual (5 h)</h3>
+          </div>
+          <div class="online-module-breakdown">
+            <div class="online-block">
+              <strong data-i18n="prog.online.b1t">3 h de treball guiat</strong>
+              <p data-i18n="prog.online.b1p">Desenvolupament autònom sobre la ponència pròpia amb càpsules pràctiques i fòrum de suport continuat.</p>
+            </div>
+            <div class="online-block">
+              <strong data-i18n="prog.online.b2t">2 h de lliurament final</strong>
+              <p data-i18n="prog.online.b2p">Entrega de la presentació definitiva i retorn individualitzat dels docents amb propostes de millora.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- F. Secció "Equip docent" (2 targetes en paral·lel) -->
+    <section id="equip" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="equip.kicker">Equip docent</p>
+          <h2 class="section-title" data-i18n="equip.title">Acompanyament multidisciplinari i aplicat</h2>
+          <p class="section-lead" data-i18n="equip.lead">
+            Un equip que combina competència tecnològica, criteri pedagògic i experiència en comunicació de continguts especialitzats.
+          </p>
+        </div>
+
+        <div class="faculty-seal" role="note" aria-label="Acreditació de competència digital de l'equip docent">
+          <span class="faculty-seal-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            <span>DigComp · C1</span>
+          </span>
+          <p class="faculty-seal-text" data-i18n="equip.seal">
+            Un equip multidisciplinari acreditat amb el nivell C1 de competència digital (Marc Europeu DigComp), especialitzat en comunicació, IA generativa i dinamització formativa.
+          </p>
+        </div>
+
+        <div class="faculty-grid">
+          <article class="faculty-card">
+            <div class="faculty-avatar">
+              <img src="salvi-canadell.jpg" alt="Retrat de Salvi Canadell Rusiñol">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">Salvi Canadell Rusiñol</h3>
+              <p class="faculty-role" data-i18n="equip.d1.role">Tecnologia educativa, IA generativa i Alfabetització Mediàtica i Informacional (AMI)</p>
+              <p class="faculty-bio" data-i18n="equip.d1.bio">
+                Mestre d'Educació Primària i Llicenciat en Comunicació Audiovisual. Especialista en tecnologia educativa, comunicació digital i integració pràctica de la intel·ligència artificial generativa. Ha participat en projectes d'alfabetització mediàtica i compta amb una àmplia trajectòria com a formador.
+              </p>
+            </div>
+          </article>
+
+          <article class="faculty-card">
+            <div class="faculty-avatar">
+              <img src="maria-masjoan.jpg" alt="Retrat de Maria Masjoan Queralt">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">Maria Masjoan Queralt</h3>
+              <p class="faculty-role" data-i18n="equip.d2.role">Comunicació, psicopedagogia i dinamització formativa</p>
+              <p class="faculty-bio" data-i18n="equip.d2.bio">
+                Psicopedagoga i mestra d'Educació Especial. Assessora tècnica docent en Cultura Digital, especialista en comunicació i dinamització de sessions formatives. Compta amb experiència com a formadora, ponent i creadora de materials didàctics i documentació pedagògica.
+              </p>
+            </div>
+          </article>
+
+          <article class="faculty-card">
+            <div class="faculty-avatar">
+              <img src="felipe-cedeno.jpg" alt="Retrat de Felipe Cedeño Martínez">
+            </div>
+            <div class="faculty-info">
+              <h3 class="faculty-name">Felipe Cedeño Martínez</h3>
+              <p class="faculty-role" data-i18n="equip.d3.role">Tecnologia educativa i IA generativa</p>
+              <p class="faculty-bio" data-i18n="equip.d3.bio">
+                Tècnic superior en Màrqueting i graduat en Educació Musical. Assessor tècnic en Digitalització Responsable, creador de cursos digitals i especialista en intel·ligència artificial generativa aplicada a la formació.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Peu de pàgina / Contacte institucional -->
+    <section id="contacte" class="contact-section">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-copy">
+            <p class="section-kicker" data-i18n="contact.kicker">Contacte institucional</p>
+            <h2 class="contact-title" data-i18n="contact.title">Interessats a valorar una edició per a la vostra delegació?</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Podem adaptar el calendari i els exemples pràctics a les necessitats específiques de la seu central o de les delegacions territorials.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="contact-links-row">
+              <a href="mailto:ponencies.ia@gmail.com" class="contact-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>ponencies.ia@gmail.com</span>
+              </a>
+              <div class="contact-phone-group">
+                <a href="tel:+34676033910" class="contact-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>+34 676033910</span>
+                </a>
+                <a href="https://wa.me/34676033910" target="_blank" rel="noopener noreferrer" class="contact-whatsapp" aria-label="Contactar per WhatsApp al +34 676033910">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.48-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Substitueix l'atribut href per la ruta real del document PDF -->
+            <a href="fitxa-resum-curs.pdf" download class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="contact.pdf">Descarregar fitxa resum (PDF)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. Selector d'idioma (Català per defecte / Castellà opcional) */
+      const i18nTextNodes = document.querySelectorAll('[data-i18n]');
+      const i18nHtmlNodes = document.querySelectorAll('[data-i18n-html]');
+      const langButtons = document.querySelectorAll('.lang-btn');
+
+      const TRANSLATIONS = {
+        ca: {
+          docTitle: document.title
+        },
+        es: {
+          docTitle: 'Comunicación y ponencias médicas de alto impacto con el apoyo de IAG · Dossier IFMiL – CoMB',
+          'nav.brand': 'Propuesta formativa · Habilidades transversales',
+          'nav.metodologia': 'Metodología',
+          'nav.programa': 'Programa',
+          'nav.equip': 'Equipo docente',
+          'nav.contactar': 'Contactar',
+          'hero.eyebrow': 'Formación para profesionales sanitarios · Formato semipresencial',
+          'hero.title': 'Comunicación y ponencias médicas de alto impacto con el apoyo de IAG',
+          'hero.subtitle': 'Herramientas prácticas para transformar documentación densa en materiales visuales claros y sesiones realmente interactivas. Vosotros aportáis el rigor científico; nosotros, el método y la tecnología.',
+          'fact.durada.label': 'Duración',
+          'fact.durada.val': '15 horas (10 h presenciales + 5 h online)',
+          'fact.format.label': 'Formato presencial',
+          'fact.format.val': '5 sesiones de 2 horas',
+          'fact.grup.label': 'Grupo',
+          'fact.grup.val': 'Máx. 15 participantes (taller práctico)',
+          'approach.kicker': 'El enfoque',
+          'approach.title': 'Rigor asistencial, aplicación inmediata y participación real',
+          'approach.lead': 'Un itinerario pensado para que el tiempo de preparación de una sesión clínica, un congreso o una charla divulgativa se traduzca en mayor claridad para el auditorio.',
+          'approach.1.title': 'Sin intrusismo clínico',
+          'approach.1.desc': 'Respeto absoluto por el criterio médico. La IAG actúa como copiloto comunicativo y bajo pautas estrictas de privacidad y anonimización.',
+          'approach.2.title': 'Trae tu propio caso',
+          'approach.2.desc': 'Cada asistente trabaja desde el día 1 sobre una sesión clínica, ponencia o comunicación real que deba preparar.',
+          'approach.3.title': 'De monólogo a diálogo',
+          'approach.3.desc': 'Más allá de las diapositivas, el curso integra herramientas de interacción en directo para mantener la atención del auditorio.',
+          'comp.kicker': 'Aplicación práctica',
+          'comp.title': 'De documentación densa a comunicación visual clara',
+          'comp.lead': 'Ejemplo simulado de síntesis divulgativa sobre un protocolo de prevención, sin datos reales de pacientes.',
+          'comp.topic': 'Caso de ejemplo: <strong>Prevención del riesgo cardiovascular en atención primaria</strong>',
+          'comp.preset.before': 'Ver Antes',
+          'comp.preset.after': 'Ver Después',
+          'comp.before.badge': 'Antes — Diapositiva saturada',
+          'comp.before.title': 'Actualización de guías europeas y protocolos de actuación en la prevención primaria y secundaria del riesgo cardiovascular en consultas de atención primaria',
+          'comp.before.p': 'La enfermedad cardiovascular sigue siendo la principal causa de morbimortalidad en población adulta y requiere una estratificación sistemática del riesgo global mediante escalas validadas como SCORE2 y SCORE2-OP a partir de los cuarenta años en individuos sin antecedentes previos de evento isquémico. De acuerdo con las recomendaciones consensuadas para el abordaje multifactorial en equipos de atención primaria, el control simultáneo de la presión arterial sistólica por debajo de 130 mmHg cuando sea bien tolerado, la reducción sostenida del colesterol LDL en función del nivel de riesgo asignado, el cese completo del hábito tabáquico con seguimiento estructurado, la optimización del control glucémico y la prescripción individualizada de actividad física aeróbica moderada de al menos ciento cincuenta minutos semanales junto con una adherencia terapéutica superior al ochenta por ciento permiten reducir de manera significativa la incidencia de eventos mayores a diez años, aunque en la práctica asistencial a menudo se detecta infrautilización de estrategias combinadas, falta de reevaluación periódica a los seis meses y variabilidad en el registro clínico compartido entre medicina y enfermería familiar y comunitaria.',
+          'comp.before.th1': 'Categoría de riesgo',
+          'comp.before.th2': 'Objetivo cLDL',
+          'comp.before.th3': 'Objetivo PA sistólica',
+          'comp.before.th4': 'Cribado / Reevaluación',
+          'comp.before.th5': 'Adherencia registrada',
+          'comp.before.th6': 'Reducción relativa estimada',
+          'comp.before.r1c1': 'Riesgo bajo-moderado (<5%)',
+          'comp.before.r1c2': '<100 mg/dL (orientativo)',
+          'comp.before.r1c4': 'Cada 2–5 años según edad',
+          'comp.before.r1c5': '61,4% a los 12 meses',
+          'comp.before.r1c6': '14%–18% eventos',
+          'comp.before.r2c1': 'Riesgo alto (5%–10%)',
+          'comp.before.r2c2': '<70 mg/dL y reducción ≥50%',
+          'comp.before.r2c4': 'Cada 6 meses (analítica + PA)',
+          'comp.before.r2c5': '54,8% a los 12 meses',
+          'comp.before.r2c6': '22%–27% eventos',
+          'comp.before.r3c1': 'Riesgo muy alto (≥10%)',
+          'comp.before.r3c2': '<55 mg/dL y reducción ≥50%',
+          'comp.before.r3c3': '120–129 mmHg (individualizado)',
+          'comp.before.r3c4': 'Cada 3–6 meses seguimiento activo',
+          'comp.before.r3c5': '48,2% sin refuerzo',
+          'comp.before.r3c6': '31%–38% eventos',
+          'comp.before.footnote': 'Nota: Datos ilustrativos de síntesis docente basados en objetivos generales de prevención cardiovascular. Fuente: resumen divulgativo interno sin datos de pacientes.',
+          'comp.after.badge': 'Después — Diseño asistido con IA',
+          'comp.after.title': 'Prevención cardiovascular en atención primaria',
+          'comp.after.sub': 'Tres palancas clave para reducir eventos a 10 años con seguimiento coordinado',
+          'comp.after.kpi1': 'Actividad física semanal moderada como base preventiva',
+          'comp.after.kpi2': 'Objetivo de cLDL en perfiles de riesgo muy alto',
+          'comp.after.kpi3': 'Reducción estimada de eventos con control combinado',
+          'comp.after.chartTitle': 'Impacto estimado según nivel de adherencia y seguimiento (datos ilustrativos)',
+          'comp.after.chart1': 'Seguimiento estándar',
+          'comp.after.chart1v': '48% adherencia',
+          'comp.after.chart2': 'Revisión a los 6 meses',
+          'comp.after.chart2v': '66% adherencia',
+          'comp.after.chart3': 'Equipo coordinado + pauta',
+          'comp.after.chart3v': '84% adherencia',
+          'comp.after.takeaway': '<strong>Mensaje clave para el auditorio:</strong> Estratificar el riesgo a tiempo y pactar objetivos compartidos multiplica la adherencia terapéutica.',
+          'comp.note': 'Arrastra la barra para ver cómo simplificamos un contenido denso en minutos sin perder rigor.',
+          'prog.kicker': 'Programa del curso',
+          'prog.title': 'Cinco talleres presenciales y acompañamiento en el campus virtual',
+          'prog.lead': 'Estructura progresiva diseñada para avanzar desde los criterios de uso seguro hasta la puesta en escena de la ponencia propia.',
+          'prog.hours': '2 h presenciales',
+          'prog.s1.tag': 'Sesión 1',
+          'prog.s1.title': 'Comunicar mejor con apoyo de la IA',
+          'prog.s1.desc': 'Fundamentos prácticos para utilizar herramientas de IA generativa con criterio profesional, control del riesgo y cero exposición de datos sensibles.',
+          'prog.s1.b1': 'Límites reales, alucinaciones y verificación de fuentes médicas.',
+          'prog.s1.b2': 'Privacidad, protección de datos y protocolos de anonimización previa.',
+          'prog.s1.b3': 'Fórmulas de <em>prompting</em> estructurado para profesionales sanitarios.',
+          'prog.s2.tag': 'Sesión 2',
+          'prog.s2.title': 'Del texto denso al guion narrativo',
+          'prog.s2.desc': 'Cómo convertir guías clínicas, artículos científicos o protocolos extensos en un relato claro, ordenado y adaptado al tiempo disponible.',
+          'prog.s2.b1': 'Síntesis selectiva de artículos, revisiones y protocolos extensos.',
+          'prog.s2.b2': 'Adaptación de registro según el público: congreso, sesión interna o pacientes.',
+          'prog.s2.b3': 'Arquitectura narrativa de la ponencia: apertura, hilo conductor y cierre.',
+          'prog.s3.tag': 'Sesión 3',
+          'prog.s3.title': 'Materiales visuales y diapositivas',
+          'prog.s3.desc': 'Criterios editoriales para eliminar la sobrecarga cognitiva en pantalla y generar soportes visuales limpios en una fracción del tiempo habitual.',
+          'prog.s3.b1': 'Principios de diseño limpio, jerarquía tipográfica y lectura de datos.',
+          'prog.s3.b2': 'Generación asistida de presentaciones y simplificación de tablas complejas.',
+          'prog.s3.b3': 'Creación de esquemas visuales, diagramas conceptuales y <em>handouts</em> de resumen.',
+          'prog.s4.tag': 'Sesión 4',
+          'prog.s4.title': 'Ponencias dinámicas e interactivas',
+          'prog.s4.desc': 'Diseño de momentos de participación activa con la audiencia para comprobar la comprensión y fomentar el debate clínico o docente.',
+          'prog.s4.b1': 'Uso aplicado de herramientas en tiempo real: Mentimeter, Slido, Wooclap y Genially.',
+          'prog.s4.b2': 'Creación con IA de preguntas diagnósticas, casos breves y votaciones en directo.',
+          'prog.s4.b3': 'Integración fluida de la participación sin romper el ritmo de la sesión.',
+          'prog.s5.tag': 'Sesión 5',
+          'prog.s5.title': 'Puesta en escena y laboratorio final',
+          'prog.s5.desc': 'Sesión práctica de validación con el caso real que cada participante ha desarrollado a lo largo del taller.',
+          'prog.s5.b1': 'Ensayo asistido y ajuste de tiempos para intervenciones breves o extensas.',
+          'prog.s5.b2': 'Simulación de preguntas exigentes del público y preparación de respuestas.',
+          'prog.s5.b3': 'Micro-presentaciones ante el grupo con retorno comunicativo constructivo.',
+          'prog.online.kicker': 'Extensión asíncrona · 5 horas',
+          'prog.online.title': 'Parte online en el campus virtual (5 h)',
+          'prog.online.b1t': '3 h de trabajo guiado',
+          'prog.online.b1p': 'Desarrollo autónomo sobre la ponencia propia con cápsulas prácticas y foro de apoyo continuo.',
+          'prog.online.b2t': '2 h de entrega final',
+          'prog.online.b2p': 'Entrega de la presentación definitiva y retorno individualizado de los docentes con propuestas de mejora.',
+          'equip.kicker': 'Equipo docente',
+          'equip.title': 'Acompañamiento multidisciplinar y aplicado',
+          'equip.lead': 'Un equipo que combina competencia tecnológica, criterio pedagógico y experiencia en comunicación de contenidos especializados.',
+          'equip.seal': 'Un equipo multidisciplinar acreditado con el nivel C1 de competencia digital (Marco Europeo DigComp), especializado en comunicación, IA generativa y dinamización formativa.',
+          'equip.d1.role': 'Tecnología educativa, IA generativa y Alfabetización Mediática e Informacional (AMI)',
+          'equip.d1.bio': 'Maestro de Educación Primaria y Licenciado en Comunicación Audiovisual. Especialista en tecnología educativa, comunicación digital e integración práctica de la inteligencia artificial generativa. Ha participado en proyectos de alfabetización mediática y cuenta con una amplia trayectoria como formador.',
+          'equip.d2.role': 'Comunicación, psicopedagogía y dinamización formativa',
+          'equip.d2.bio': 'Psicopedagoga y maestra de Educación Especial. Asesora técnica docente en Cultura Digital, especialista en comunicación y dinamización de sesiones formativas. Cuenta con experiencia como formadora, ponente y creadora de materiales didácticos y documentación pedagógica.',
+          'equip.d3.role': 'Tecnología educativa y IA generativa',
+          'equip.d3.bio': 'Técnico superior en Marketing y graduado en Educación Musical. Asesor técnico en Digitalización Responsable, creador de cursos digitales y especialista en inteligencia artificial generativa aplicada a la formación.',
+          'contact.kicker': 'Contacto institucional',
+          'contact.title': '¿Interesados en valorar una edición para vuestra delegación?',
+          'contact.desc': 'Podemos adaptar el calendario y los ejemplos prácticos a las necesidades específicas de la sede central o de las delegaciones territoriales.',
+          'contact.pdf': 'Descargar ficha resumen (PDF)'
+        }
+      };
+
+      // Desem els textos originals en català abans de qualsevol canvi d'idioma
+      i18nTextNodes.forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        if (key && !TRANSLATIONS.ca[key]) {
+          TRANSLATIONS.ca[key] = el.textContent;
+        }
+      });
+
+      i18nHtmlNodes.forEach(function (el) {
+        const key = el.getAttribute('data-i18n-html');
+        if (key && !TRANSLATIONS.ca[key]) {
+          TRANSLATIONS.ca[key] = el.innerHTML;
+        }
+      });
+
+      function setLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.ca;
+        document.documentElement.lang = lang;
+        if (dict.docTitle) {
+          document.title = dict.docTitle;
+        }
+
+        i18nTextNodes.forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        i18nHtmlNodes.forEach(function (el) {
+          const key = el.getAttribute('data-i18n-html');
+          if (key && dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        langButtons.forEach(function (btn) {
+          const isCurrent = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-pressed', String(isCurrent));
+        });
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetLang = btn.getAttribute('data-lang');
+          if (targetLang) {
+            setLanguage(targetLang);
+          }
+        });
+      });
+
+      /* 1. Menú mòbil */
+      const navToggle = document.querySelector('.nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+
+      if (navToggle && navMenu) {
+        navToggle.addEventListener('click', function () {
+          const isOpen = navMenu.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navMenu.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* 2. Comparador interactiu "Abans i Després" (ratolí, tàctil i teclat) */
+      const comparator = document.getElementById('comparator');
+      const handle = document.getElementById('comparator-handle');
+      const presetButtons = document.querySelectorAll('.preset-btn');
+
+      if (comparator && handle) {
+        let currentPercent = 50;
+        let isDragging = false;
+
+        function setSplit(percent) {
+          const clamped = Math.max(5, Math.min(95, percent));
+          currentPercent = clamped;
+          comparator.style.setProperty('--split', clamped + '%');
+          handle.setAttribute('aria-valuenow', String(Math.round(clamped)));
+
+          presetButtons.forEach(function (btn) {
+            const target = Number(btn.getAttribute('data-preset'));
+            btn.classList.toggle('is-active', Math.abs(target - clamped) < 3);
+          });
+        }
+
+        function updateFromClientX(clientX) {
+          const rect = comparator.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setSplit(pct);
+        }
+
+        // Pointer Events unifiquen ratolí, llapis i pantalla tàctil
+        handle.addEventListener('pointerdown', function (e) {
+          isDragging = true;
+          handle.setPointerCapture(e.pointerId);
+          updateFromClientX(e.clientX);
+        });
+
+        comparator.addEventListener('pointerdown', function (e) {
+          if (e.target === handle || handle.contains(e.target)) return;
+          isDragging = true;
+          updateFromClientX(e.clientX);
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          updateFromClientX(e.clientX);
+        });
+
+        window.addEventListener('pointerup', function () {
+          isDragging = false;
+        });
+
+        window.addEventListener('pointercancel', function () {
+          isDragging = false;
+        });
+
+        // Suport tàctil addicional per a navegadors antics
+        handle.addEventListener('touchstart', function (e) {
+          if (e.touches.length > 0) {
+            isDragging = true;
+            updateFromClientX(e.touches[0].clientX);
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', function (e) {
+          if (!isDragging || e.touches.length === 0) return;
+          updateFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+
+        window.addEventListener('touchend', function () {
+          isDragging = false;
+        });
+
+        // Accessibilitat amb teclat
+        handle.addEventListener('keydown', function (e) {
+          const step = e.shiftKey ? 10 : 3;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setSplit(currentPercent - step);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setSplit(currentPercent + step);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            setSplit(5);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            setSplit(95);
+          }
+        });
+
+        // Botons ràpids de previsualització
+        presetButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = Number(btn.getAttribute('data-preset'));
+            setSplit(target);
+          });
+        });
+
+        setSplit(50);
+      }
+
+      /* 3. Acordió desplegable del programa */
+      const accordionItems = document.querySelectorAll('.accordion-item');
+
+      accordionItems.forEach(function (item) {
+        const trigger = item.querySelector('.accordion-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function () {
+          const isCurrentlyOpen = item.classList.contains('is-open');
+
+          // Tanquem la resta per mantenir una lectura neta i ordenada
+          accordionItems.forEach(function (other) {
+            const otherTrigger = other.querySelector('.accordion-trigger');
+            other.classList.remove('is-open');
+            if (otherTrigger) {
+              otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          if (!isCurrentlyOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
